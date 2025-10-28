@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Free Income</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #3b82f6, #9333ea);
+      color: #fff;
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+    }
+    header {
+      background: rgba(0,0,0,0.3);
+      text-align: center;
+      padding: 15px 0;
+      font-size: 24px;
+      font-weight: bold;
+    }
+    main {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      margin-top: 40px;
+    }
+    .box {
+      background: rgba(255,255,255,0.1);
+      padding: 25px;
+      border-radius: 12px;
+      width: 90%;
+      max-width: 350px;
+      text-align: center;
+      box-shadow: 0 0 10px rgba(0,0,0,0.3);
+    }
+    input {
+      width: 90%;
+      padding: 10px;
+      border: none;
+      border-radius: 8px;
+      margin: 10px 0;
+    }
+    button {
+      background: #10b981;
+      border: none;
+      padding: 10px 20px;
+      color: white;
+      font-size: 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    button:hover {
+      background: #059669;
+    }
+    .menu button {
+      display: block;
+      width: 100%;
+      background: #2563eb;
+      margin: 8px 0;
+    }
+    a {
+      color: #facc15;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+
+<header>Free Income</header>
+
+<main>
+  <!-- Login Page -->
+  <div id="loginPage" class="box">
+    <h2>Login</h2>
+    <input type="email" id="email" placeholder="Enter Email">
+    <input type="password" id="password" placeholder="Enter Password">
+    <button onclick="login()">Login</button>
+    <p>Don’t have an account? <a href="#" onclick="register()">Register</a></p>
+  </div>
+
+  <!-- Dashboard -->
+  <div id="dashboard" class="box" style="display:none;">
+    <h2>Dashboard</h2>
+    <div class="menu">
+      <button onclick="openPage('earn')">💰 Earn Money</button>
+      <button onclick="openPage('balance')">💵 Balance</button>
+      <button onclick="openPage('withdraw')">🏦 Withdraw</button>
+      <button onclick="openPage('reffer')">👥 Reffer</button>
+      <button onclick="openPage('support')">📞 Support</button>
+    </div>
+  </div>
+
+  <!-- Earn Money Page -->
+  <div id="earnPage" class="box" style="display:none;">
+    <h2>💰 Earn Money</h2>
+    <p>Watch Ads and Earn ৳0.20 per Ad.</p>
+    <button onclick="watchAd()">▶ Watch Ad</button>
+    <button onclick="backToDashboard()">⬅ Back</button>
+  </div>
+
+  <!-- Balance Page -->
+  <div id="balancePage" class="box" style="display:none;">
+    <h2>💵 Balance</h2>
+    <p>Your Total Balance: ৳<span id="balance">0.00</span></p>
+    <button onclick="backToDashboard()">⬅ Back</button>
+  </div>
+
+  <!-- Withdraw Page -->
+  <div id="withdrawPage" class="box" style="display:none;">
+    <h2>🏦 Withdraw</h2>
+    <input type="text" id="number" placeholder="Enter Nagad Account Number">
+    <button onclick="withdraw()">Withdraw</button>
+    <button onclick="backToDashboard()">⬅ Back</button>
+  </div>
+
+  <!-- Reffer Page -->
+  <div id="refferPage" class="box" style="display:none;">
+    <h2>👥 Reffer & Earn</h2>
+    <p>Share your reffer link and earn ৳1 per friend!</p>
+    <p>Your Reffer Link:</p>
+    <input type="text" readonly value="https://freeincome.example.com/?ref=yourname">
+    <button onclick="backToDashboard()">⬅ Back</button>
+  </div>
+
+  <!-- Support Page -->
+  <div id="supportPage" class="box" style="display:none;">
+    <h2>📞 Support</h2>
+    <p>Need help? Contact us on Telegram:</p>
+    <a href="https://t.me/freeincomerules" target="_blank">👉 Click Here for Support</a>
+    <br><br>
+    <button onclick="backToDashboard()">⬅ Back</button>
+  </div>
+</main>
+
+<script>
+  let balance = 0;
+
+  function login() {
+    const email = document.getElementById('email').value;
+    const pass = document.getElementById('password').value;
+    if (email && pass) {
+      document.getElementById('loginPage').style.display = 'none';
+      document.getElementById('dashboard').style.display = 'block';
+    } else {
+      alert('Please fill in email and password');
+    }
+  }
+
+  function register() {
+    alert('Registration feature coming soon!');
+  }
+
+  function openPage(page) {
+    document.getElementById('dashboard').style.display = 'none';
+    document.getElementById(page + 'Page').style.display = 'block';
+  }
+
+  function backToDashboard() {
+    document.querySelectorAll('.box').forEach(b => b.style.display = 'none');
+    document.getElementById('dashboard').style.display = 'block';
+  }
+
+  function watchAd() {
+    window.open("https://bosstingyoursitebd.blogspot.com/2025/05/blog-post.html", "_blank");
+    balance += 0.20;
+    document.getElementById('balance').innerText = balance.toFixed(2);
+    alert("You earned ৳0.20!");
+  }
+
+  function withdraw() {
+    const number = document.getElementById('number').value;
+    if (!number) return alert("Enter your Nagad number!");
+    if (balance < 20) return alert("Minimum balance ৳20 required for withdraw!");
+    alert("Withdraw request sent to number: " + number);
+    balance = 0;
+    document.getElementById('balance').innerText = balance.toFixed(2);
+  }
+</script>
+
+</body>
+</html>
